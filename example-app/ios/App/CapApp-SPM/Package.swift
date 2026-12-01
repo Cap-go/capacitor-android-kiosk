@@ -4,27 +4,24 @@ import PackageDescription
 // DO NOT MODIFY THIS FILE - managed by Capacitor CLI commands
 let package = Package(
     name: "CapApp-SPM",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(
             name: "CapApp-SPM",
             targets: ["CapApp-SPM"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", exact: "8.5.3"),
-        .package(name: "CapacitorSplashScreen", path: "../../../node_modules/.bun/@capacitor+splash-screen@8.0.2+9cf34ba37901b220/node_modules/@capacitor/splash-screen"),
-        .package(name: "CapgoCapacitorAndroidKiosk", path: "../../../node_modules/.bun/@capgo+capacitor-android-kiosk@file+..+759ce506b1ed1a42/node_modules/@capgo/capacitor-android-kiosk"),
-        .package(name: "CapgoCapacitorUpdater", path: "../../../node_modules/.bun/@capgo+capacitor-updater@8.52.1+9cf34ba37901b220/node_modules/@capgo/capacitor-updater")
+        .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
+        .package(name: "CapacitorSplashScreen", path: "../../../node_modules/.bun/@capacitor+splash-screen@9.0.2+2e013bd82127cb03/node_modules/@capacitor/splash-screen"),
+        .package(name: "CapgoCapacitorAndroidKiosk", path: "../../../node_modules/.bun/@capgo+capacitor-android-kiosk@file+..+6c5b45c76626c9dc/node_modules/@capgo/capacitor-android-kiosk")
     ],
     targets: [
         .target(
             name: "CapApp-SPM",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor-swift-pm"),
-                .product(name: "Cordova", package: "capacitor-swift-pm"),
+                .product(name: "Capacitor", package: "capacitor-ios"),
                 .product(name: "CapacitorSplashScreen", package: "CapacitorSplashScreen"),
-                .product(name: "CapgoCapacitorAndroidKiosk", package: "CapgoCapacitorAndroidKiosk"),
-                .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater")
+                .product(name: "CapgoCapacitorAndroidKiosk", package: "CapgoCapacitorAndroidKiosk")
             ]
         )
     ]

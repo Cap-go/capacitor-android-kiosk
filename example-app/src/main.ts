@@ -1,4 +1,7 @@
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async (): Promise<void> => undefined,
+};
 import { Capacitor } from '@capacitor/core';
 import { CapacitorAndroidKiosk } from '@capgo/capacitor-android-kiosk';
 import type { AllowedKeysOptions, EnterKioskModeOptions } from '@capgo/capacitor-android-kiosk';
