@@ -255,9 +255,9 @@ Enters kiosk mode, hiding system UI and blocking hardware buttons.
 Also starts a foreground keep-alive service so the app is less likely to be killed by the system.
 The app must be set as the device launcher for this to work effectively.
 
-| Param         | Type                                                                    | Description                                                                                                      |
-| ------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#enterkioskmodeoptions">EnterKioskModeOptions</a></code> | Optional. Omit `restoreAfterReboot` or `relaunch` to keep their saved values; pass them when you want to change. |
+| Param         | Type                                                                    | Description                                                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`options`** | <code><a href="#enterkioskmodeoptions">EnterKioskModeOptions</a></code> | Optional. On Android, an omitted `restoreAfterReboot` or `relaunch` is treated as `false`, not as the saved value. Pass each option explicitly when you want it enabled. |
 
 **Since:** 1.0.0
 
@@ -332,11 +332,11 @@ Get the native Capacitor plugin version.
 
 Optional flags for `enterKioskMode`.
 
-| Prop                          | Type                 | Description                                                                                                                                                                                                                                                                            |
-| ----------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`restoreAfterReboot`**      | <code>boolean</code> | After reboot, start the app so you can call `enterKioskMode()` again. Best-effort only (OEM behavior, force-stop). Omit to keep the saved value. Cleared when you call `exitKioskMode()`.                                                                                              |
-| **`relaunch`**                | <code>boolean</code> | Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often blocked from the background on some devices. Being the default launcher, relaxing battery limits, and allowing exact alarms (where required) improve odds. Omit to keep the saved value. |
-| **`relaunchIntervalMinutes`** | <code>number</code>  | Minutes between relaunch attempts when `relaunch` is on. Range 5 to 60; default 15.                                                                                                                                                                                                    |
+| Prop                          | Type                 | Description                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`restoreAfterReboot`**      | <code>boolean</code> | After reboot, start the app so you can call `enterKioskMode()` again. Best-effort only (OEM behavior, force-stop). Defaults to `false` when omitted, which clears the saved value and any pending boot restore. Cleared when you call `exitKioskMode()`.                                                                                               |
+| **`relaunch`**                | <code>boolean</code> | Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often blocked from the background on some devices. Being the default launcher, relaxing battery limits, and allowing exact alarms (where required) improve odds. Defaults to `false` when omitted, which disables the relaunch watchdog and cancels its alarm. |
+| **`relaunchIntervalMinutes`** | <code>number</code>  | Minutes between relaunch attempts when `relaunch` is on. Range 5 to 60; default 15.                                                                                                                                                                                                                                                                    |
 
 
 #### AllowedKeysOptions
