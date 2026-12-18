@@ -123,12 +123,12 @@ export interface EnterKioskModeOptions {
 
   /**
    * Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often
-   * blocked from the background on some devices—being the default launcher, relaxing battery limits,
+   * blocked from the background on some devices. Being the default launcher, relaxing battery limits,
    * and allowing exact alarms (where required) improve odds. Omit to keep the saved value.
    */
   relaunch?: boolean;
 
-  /** Minutes between relaunch attempts when `relaunch` is on. Range 5–60; default 15. */
+  /** Minutes between relaunch attempts when `relaunch` is on. Range 5 to 60; default 15. */
   relaunchIntervalMinutes?: number;
 }
 
