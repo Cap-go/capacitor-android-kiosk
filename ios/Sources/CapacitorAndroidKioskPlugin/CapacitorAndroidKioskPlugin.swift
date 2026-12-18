@@ -7,7 +7,7 @@ import Capacitor
  */
 @objc(CapacitorAndroidKioskPlugin)
 public class CapacitorAndroidKioskPlugin: CAPPlugin, CAPBridgedPlugin {
-    private let pluginVersion: String = "9.0.0"
+    private let pluginVersion: String = "9.0.1"
     public let identifier = "CapacitorAndroidKioskPlugin"
     public let jsName = "CapacitorAndroidKiosk"
     public let pluginMethods: [CAPPluginMethod] = [
