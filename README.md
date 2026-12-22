@@ -1,6 +1,10 @@
-# capacitor-android-kiosk
+# Capacitor Android Kiosk Plugin: Kiosk Mode and Launcher
+
+<a id="capacitor-android-kiosk"></a>
 
 Lock an Android device into kiosk mode from your Capacitor app: hide system UI, block hardware buttons and run as the home launcher. Built for point of sale, signage and single-purpose devices.
+
+`@capgo/capacitor-android-kiosk` is an Android-only Capacitor plugin, usable in Ionic and plain Capacitor apps. It hides system UI, blocks hardware buttons, and lets your app run as the default Android launcher; iOS and web are not supported.
 
 <a href="https://capgo.app/?ref=plugin_android_kiosk"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-android-kiosk" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -38,9 +42,13 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/android-kiosk/
+Read the full [Capacitor Android Kiosk plugin documentation](https://capgo.app/docs/plugins/android-kiosk/) and [getting started guide](https://capgo.app/docs/plugins/android-kiosk/getting-started/) on the Capgo docs.
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
+
+On Capacitor 8, see [Migrating from v8 to v9](#migrating-from-v8-to-v9) before you upgrade.
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -52,20 +60,9 @@ The most complete doc is available here: https://capgo.app/docs/plugins/android-
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+<a id="install"></a>
 
-v9 of `@capgo/capacitor-android-kiosk` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-android-kiosk@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+## Install the Capacitor Android Kiosk plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -182,7 +179,22 @@ async function setupKioskMode() {
 }
 ```
 
-## API
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-android-kiosk` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-android-kiosk@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
+<a id="api"></a>
+
+## Capacitor Android Kiosk plugin API
 
 <docgen-index>
 
@@ -243,9 +255,9 @@ Enters kiosk mode, hiding system UI and blocking hardware buttons.
 Also starts a foreground keep-alive service so the app is less likely to be killed by the system.
 The app must be set as the device launcher for this to work effectively.
 
-| Param         | Type                                                                    | Description                                                                                                      |
-| ------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#enterkioskmodeoptions">EnterKioskModeOptions</a></code> | Optional. Omit `restoreAfterReboot` or `relaunch` to keep their saved values; pass them when you want to change. |
+| Param         | Type                                                                    | Description                                                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`options`** | <code><a href="#enterkioskmodeoptions">EnterKioskModeOptions</a></code> | Optional. On Android, an omitted `restoreAfterReboot` or `relaunch` is treated as `false`, not as the saved value. Pass each option explicitly when you want it enabled. |
 
 **Since:** 1.0.0
 
@@ -320,11 +332,11 @@ Get the native Capacitor plugin version.
 
 Optional flags for `enterKioskMode`.
 
-| Prop                          | Type                 | Description                                                                                                                                                                                                                                                                           |
-| ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`restoreAfterReboot`**      | <code>boolean</code> | After reboot, start the app so you can call `enterKioskMode()` again. Best-effort only (OEM behavior, force-stop). Omit to keep the saved value. Cleared when you call `exitKioskMode()`.                                                                                             |
-| **`relaunch`**                | <code>boolean</code> | Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often blocked from the background on some devices—being the default launcher, relaxing battery limits, and allowing exact alarms (where required) improve odds. Omit to keep the saved value. |
-| **`relaunchIntervalMinutes`** | <code>number</code>  | Minutes between relaunch attempts when `relaunch` is on. Range 5–60; default 15.                                                                                                                                                                                                      |
+| Prop                          | Type                 | Description                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`restoreAfterReboot`**      | <code>boolean</code> | After reboot, start the app so you can call `enterKioskMode()` again. Best-effort only (OEM behavior, force-stop). Defaults to `false` when omitted, which clears the saved value and any pending boot restore. Cleared when you call `exitKioskMode()`.                                                                                               |
+| **`relaunch`**                | <code>boolean</code> | Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often blocked from the background on some devices. Being the default launcher, relaxing battery limits, and allowing exact alarms (where required) improve odds. Defaults to `false` when omitted, which disables the relaunch watchdog and cancels its alarm. |
+| **`relaunchIntervalMinutes`** | <code>number</code>  | Minutes between relaunch attempts when `relaunch` is on. Range 5 to 60; default 15.                                                                                                                                                                                                                                                                    |
 
 
 #### AllowedKeysOptions

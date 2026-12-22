@@ -36,8 +36,8 @@ export interface CapacitorAndroidKioskPlugin {
    * Also starts a foreground keep-alive service so the app is less likely to be killed by the system.
    * The app must be set as the device launcher for this to work effectively.
    *
-   * @param options Optional. Omit `restoreAfterReboot` or `relaunch` to keep their saved values;
-   * pass them when you want to change.
+   * @param options Optional. On Android, an omitted `restoreAfterReboot` or `relaunch` is treated as
+   * `false`, not as the saved value. Pass each option explicitly when you want it enabled.
    * @returns Promise that resolves when kiosk mode is activated
    * @throws Error if entering kiosk mode fails
    * @since 1.0.0
@@ -117,18 +117,20 @@ export interface CapacitorAndroidKioskPlugin {
 export interface EnterKioskModeOptions {
   /**
    * After reboot, start the app so you can call `enterKioskMode()` again. Best-effort only (OEM
-   * behavior, force-stop). Omit to keep the saved value. Cleared when you call `exitKioskMode()`.
+   * behavior, force-stop). Defaults to `false` when omitted, which clears the saved value and any
+   * pending boot restore. Cleared when you call `exitKioskMode()`.
    */
   restoreAfterReboot?: boolean;
 
   /**
    * Periodically tries to bring the app to the foreground. Skipped while the screen is off. Often
-   * blocked from the background on some devices—being the default launcher, relaxing battery limits,
-   * and allowing exact alarms (where required) improve odds. Omit to keep the saved value.
+   * blocked from the background on some devices. Being the default launcher, relaxing battery limits,
+   * and allowing exact alarms (where required) improve odds. Defaults to `false` when omitted, which
+   * disables the relaunch watchdog and cancels its alarm.
    */
   relaunch?: boolean;
 
-  /** Minutes between relaunch attempts when `relaunch` is on. Range 5–60; default 15. */
+  /** Minutes between relaunch attempts when `relaunch` is on. Range 5 to 60; default 15. */
   relaunchIntervalMinutes?: number;
 }
 
